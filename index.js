@@ -418,7 +418,7 @@ function convert(){
     } else if(toCelsius.checked){
         temp = Number(tempConverterTxt.value);
         temp = (temp - 32) * (5/9);
-        convertResult.textContent = temp + "°C";
+        convertResult.textContent = temp.toFixed(1) + "°C";
     } else{
         convertResult.textContent = "Select a unit";
     }
