@@ -16,7 +16,7 @@
     <h3 id="myH3"></h3>
     <hr>
     <h1 style="text-align: center;">Counter:</h1>
-    <label id="countLabel">0</label> <br>
+    <label id="countLabel">0</label> <br> <!-- label should be associated with a form field but this is only warning-->
     <div id="btnContainer">
         <button id="decreaseBtn" class="buttons">decrease</button>
         <button id="resetBtn" class="buttons">reset</button>
@@ -36,11 +36,41 @@
     <input type="radio" id="radioBtn" name="format">
     <label for="radionBtn">Radio?</label>
     <input type="radio" id="videoBtn" name="format">
-    <label for="videoBtn">Video?</label>
+    <label for="videoBtn">Video?</label> <br>
     <button id="formatButton">Submit</button>
     <br>
     <p id="HyraxResult"></p>
     <p id="radVidResult"></p>
+    <hr>
+    <h2>Method Chaining:</h2>
+    
+    <label for="methodChainInp">Input UsernameChars:</label>
+    <input type="text" id="methodChainInp">
+    <button id="methodChainSubmit">Submit!</button> <br>
+    <h4 id="methodChainResult"></h4> <br>
+
+    <form id="Converter">
+        <h1 style="color: rgb(54, 54, 255)">Temperature conversion:</h1>
+        <input type="text" id="tempConverterTxt"><br>
+
+        <input type="radio" id="toFahrenheit" name="unit">
+        <label for="toFahrenheit" class="converterLabels">Celsius to Fahrenheit</label> <br>
+
+        <input type="radio" id="toCelsius" name="unit">
+        <label for="toFahrenheit" class="converterLabels">Fahrenheit to Celsius</label> <br>
+
+        <button type="button" onclick="convert()" id="convertBtn">Submit</button>
+        <p id="convertResult">Result shows here...</p>
+    </form>
+
+    <br> <hr>
+    <h1>Add fruits to array:</h1>
+    <label for="FruitTextBox">Add fruit: </label>
+    <input type="text" id="FruitTextBox">
+    <button id="fruitAddBtn" onclick="addFruit()">Add!</button>
+    <p id="FruitArray"></p>
+    <p id="FruitReact"><br></p>
+    <button id="fruitRemoveBtn" onclick="removeFruit()">Remove Top Fruit!</button>
 
 </body>
 </html>
