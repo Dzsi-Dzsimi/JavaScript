@@ -1,5 +1,5 @@
 # JavaScript
-
+WEBPAGE: https://dzsi-dzsimi.github.io/JavaScript/
 This website was made in order to learn Javascript. The video course I have used is from BroCode. It contains a full guide on javascript. The video can be found here: https://www.youtube.com/watch?v=lfmg-EJ8gm4&t=2484s
 
 The content learnt for this was:
@@ -34,7 +34,7 @@ These were used in order to create the webpage, as well as to get familiar with 
 The webpage was published using GitPages
 
 How to open: 
-- Open webpage through the link:
+- Open webpage through the link: https://dzsi-dzsimi.github.io/JavaScript/
 - OR download the repo and run as live server. 
 
 How the webpage looks:
