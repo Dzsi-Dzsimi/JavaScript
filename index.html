@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JS</title>
-    <script src="./index.js" defer></script> <!-- defer is for the script being loaded last -->
+    <script type="module" src="./index.js" defer></script> <!-- defer is for the script being loaded last. type="module" needed for multiple js files used. -->
     <link rel="stylesheet" href="./index.css">
 </head>
 <body>
@@ -94,5 +94,53 @@
     <button onclick="startTimer()">START</button>
     <p id="timeoutTally">Timeouts: 0#</p>
     <button onclick="clearTimerOUT()">STOP</button>
+    <hr>
+    <a href="./digitalClock.html"><button id="goDigitalClockButton">GO TO DIGITAL CLOCK PAGE</button></a>
+    <hr>
+   
+    <div id="stopwatchContainerBody">
+        <h1 id="stopwatchH1">Stopwatch</h1>
+        <div id="stopwatchContainer">
+            <div id="stopwatchDisplay">
+                00:00:00:00
+            </div>
+            <div id="stopwatchControls">
+                <button id="stopwatchStartBtn" onclick="stopwatchStart()">Start</button>
+                <button id="stopwatchStopBtn" onclick="stopwatchStop()">Stop</button>
+                <button id="stopwatchResetBtn" onclick="stopwatchReset()">Reset</button>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <h1>Error Handling: </h1>
+    <label for="errorNumeratorText">Enter numerator: </label>
+    <input type="text" id="errorNumeratorText"> <br> <br>
+    <label for="errorDenominatorText">Enter denominator: </label>
+    <input type="text" id="errorDenominatorText">
+    <p id="errorResult">Result of division will show up here...</p>
+    <button id="errorCalculate">Calculate!</button>
+    <hr>
+    <div id="calculator">
+        <input id="calcDisplay" readonly>
+        <div id="Keys">
+            <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
+            <button onclick="appendToDisplay('+')">7</button>
+            <button onclick="appendToDisplay('+')">8</button>
+            <button onclick="appendToDisplay('+')">9</button>
+            <button onclick="appendToDisplay('+')" class="operator-btn">-</button>
+            <button onclick="appendToDisplay('+')">4</button>
+            <button onclick="appendToDisplay('+')">5</button>
+            <button onclick="appendToDisplay('+')">6</button>
+            <button onclick="appendToDisplay('+')" class="operator-btn">*</button>
+            <button onclick="appendToDisplay('+')">1</button>
+            <button onclick="appendToDisplay('+')">2</button>
+            <button onclick="appendToDisplay('+')">3</button>
+            <button onclick="appendToDisplay('+')" class="operator-btn">/</button>
+            <button onclick="appendToDisplay('+')">0</button>
+            <button onclick="appendToDisplay('+')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="clearDisplay()" class="operator-btn">C</button>
+        </div>
+    </div>
 </body>
 </html>

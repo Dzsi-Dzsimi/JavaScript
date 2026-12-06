@@ -390,7 +390,7 @@ for (let i = 2; i <= 100; i++) {
 }
 
 function isPrime(num){
-    primeFlag = true;
+    let primeFlag = true;
     for(let i = 2; i <= num ** 0.5; i++){
         if (num%i == 0){
             primeFlag = false;
@@ -399,7 +399,7 @@ function isPrime(num){
     }
     return primeFlag;
 }
-numPrime = 7;
+let numPrime = 7;
 printTwo(numPrime + " is prime: " + isPrime(5));
 
 // variable scope = where the variable is recognised and accessible (local vs global)
@@ -620,7 +620,7 @@ const cubes = numbers.map(cube);
 
 console.log(numbers3)
 
-function square(element){
+function square2(element){
     return Math.pow(element, 2);
 }
 
@@ -655,10 +655,10 @@ function isOdd(element){
 
 const prices = [5, 30, 10, 25, 15, 20];
 
-const total = prices.reduce(sum);
+const total = prices.reduce(sum2);
 console.log(`£${total}`)
 
-function sum(accumulator, element){
+function sum2(accumulator, element){
     return accumulator + element;
 }
 
@@ -1155,7 +1155,7 @@ let timeoutCounter = 0;
 let timeoutStarter;
 
 function startTimer(){
-    if(timeoutStarter===undefined){
+    if(timeoutStarter===undefined){ // cannot start multiple timers at same time.
          document.getElementById("timeoutTally").textContent = `Timeouts: ${timeoutCounter}# ... adding`
         timeoutStarter = setTimeout(() => {timeoutCounter++; document.getElementById("timeoutTally").textContent = `Timeouts: ${timeoutCounter}#`; timeoutStarter=undefined;}, 3000);
     } 
@@ -1165,3 +1165,137 @@ function clearTimerOUT(){
     clearTimeout(timeoutStarter);
     timeoutStarter = undefined;
 }
+// make it undefined so that it can be checked whether a timer is currently running or not...
+
+const stopwatchDisplay = document.getElementById("stopwatchDisplay");
+let timer = null;
+let startTime = 0;
+let elapsedTime = 0;
+let isRunning = true;
+
+function stopwatchStart(){
+        startTime = Date.now() - elapsedTime;
+        timer = setInterval(stopwatchUpdate, 10);
+        isRunning = true;
+}
+function stopwatchStop(){
+        clearInterval(timer);
+        elapsedTime = Date.now() - startTime;
+        isRunning = false;
+}
+function stopwatchReset(){
+    clearInterval(timer);
+    startTime = 0;
+    elapsedTime = 0;
+    isRunning = false;
+    stopwatchDisplay.textContent = "00:00:00:00";
+}
+function stopwatchUpdate(){
+    const currentTime = Date.now();
+    elapsedTime = currentTime - startTime;
+
+    let hours = (Math.floor(elapsedTime / (1000 * 60 * 60))).toString().padStart(2, "0");
+    let minutes = (Math.floor(elapsedTime / (1000 * 60) % 60)).toString().padStart(2, "0");
+    let seconds = (Math.floor(elapsedTime / 1000 % 60)).toString().padStart(2, "0");
+    let milliseconds = (Math.floor(elapsedTime % 1000 / 10)).toString().padStart(2, "0");
+
+    stopwatchDisplay.textContent = `${hours}:${minutes}:${seconds}:${milliseconds}`;
+}
+
+// ES6 Module = An external file that contains reusable code
+//              that can be imported into other JavaScript file.
+//              Write reusable code for many different apps.
+//              can contain variables, classes, functions and more
+//              introduced as part of  ECMAScript 1025 update
+
+// NEED TO SET type to module in HTML file. :::: <script type="module" src="./index.js" defer></script>
+// NEED export before each thing you wanna use in other file
+// eg in the mathUtil file there is export const PI = 3.14159
+
+import {PI2, getCircumference, getArea, getVolume} from './mathUtil.js'; // {} - destructure can be seen here, interesting :)
+
+function returnImportReturns(value){
+    console.log(PI);
+    const circumference = getCircumference(value);
+    const area = getArea(value);
+    const volume = getVolume(value);
+    console.log(`${value}cm`);
+    console.log(`${circumference.toFixed(2)}cm`);
+    console.log(`${area.toFixed(2)}cm^2`);
+    console.log(`${volume.toFixed(2)}cm^3`);
+}
+
+returnImportReturns(12);
+
+// synchronous = executes line by line consecutively in a sequential manner
+//               code that waits for an operation to complete
+
+// asynchronous = allows multiple operations ot be performed concurrently without waiting.
+//                doesnt block the execution flow and allows the program to continue
+//                (I/O operations, network requests, fetching data)
+//                Handled with: callbacks, promises, async/await.
+
+// for example setTimeout(callback, 300)
+//with callbacks:
+function func1(callback){
+    setTimeout(() => {console.log("task 1"); callback()}, 3000);
+}
+function func2(){
+    console.log("task 2");
+    console.log("task 3");
+    console.log("task 4");
+}
+
+func1(func2);
+
+// Error = An object that is created to represent a problem that occurs
+//         Occur often with user input or establishing a connection.
+
+//console.lag("Hello"); uncaught type error
+// THEY INTERRUPT NORMAL FLOW OF THE PROGRAM
+
+// try { } = Encloses code that might potentially cause an error
+// catch { } = Catch and handle any thrown Errors from try { }
+// finally { } = (optional) Always executs. Used mostly for clean up
+//               ex. close files, close connections, release resources
+try{
+    console.lag(x);
+}
+catch(error){
+    console.log(error);
+}
+finally{
+    // close files or connection or release resources.
+    console.log("Will always get called...")
+}
+
+console.log("You have reached this point without errors!");
+
+const errorResult = document.getElementById("errorResult");
+const errorCalculate = document.getElementById("errorCalculate");
+
+errorCalculate.addEventListener("click", errorDivision);
+
+function errorDivision(){
+    try{
+        const dividend = Number(document.getElementById("errorNumeratorText").value);
+        const divisor = Number(document.getElementById("errorDenominatorText").value);
+        if (divisor == 0){
+            throw new Error("You tried to divide by zero.");// makes new error object, with parameter being the error...
+        } else if(isNaN(dividend) || isNaN(divisor)){
+            throw new Error("Input was not a number.");
+        }
+        const result = (dividend / divisor).toFixed(2);
+        errorResult.textContent = "Result of division: " + result;
+    }
+    catch(error){
+        errorResult.innerHTML = `Wowwww so you really tried that :( ,,,, your error is here: <strong>${error}</strong>`;
+    }
+    finally{
+        console.log("Calculate button was pressed...");
+    }
+}
+
+
+// WOWOWW CALCULATOR:
+

@@ -1,0 +1,39 @@
+body{
+    margin: 0;
+    background-image: url(./assets/images/durham-cathedral-durham-university-durham-england.webp);
+    background-position: center;
+    background-size: auto 100vh;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+#clock-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* This way the size of the container is entire page.*/
+    border: 2px solid;
+}
+#clock{
+    font-family: monospace;
+    font-size: 6.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.113);
+    width: 100%;
+}
+#returnButton{
+    font-family: monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.113);
+    width: auto;
+    cursor: pointer;
+    margin-top: 25px;
+}

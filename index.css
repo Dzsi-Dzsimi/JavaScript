@@ -116,3 +116,125 @@
     width: 150px;
     margin: 5px;
 }
+#goDigitalClockButton{
+    font-family: monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    background-color: rgba(204, 11, 11, 0.54);
+    width: auto;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+
+#stopwatchContainerBody{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgb(193, 193, 193);
+}
+
+#stopwatchH1{
+    font-size: 4rem;
+    font-family: "Arial", sans-serif;
+    color: hsl(0, 0%, 25%);
+}
+#stopwatchContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    border: 5px solid;
+    border-radius: 50px;
+    background-color: white;
+}
+#stopwatchDisplay{
+    font-size: 5rem;
+    font-family: monospace;
+    font-weight: bold;
+    color: hsl(0, 0%, 30%);
+    text-shadow: 2px 2px 2px hsla(0, 0%, 0%, 0.755);
+    margin-bottom: 25px;
+}
+#stopwatchControls button{
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    margin: 5px;
+    min-width: 125px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.5s ease;
+}
+/* all buttons, they also have their ids used later for styling of */
+#stopwatchStartBtn{
+    background-color: rgba(26, 182, 26, 0.852);
+}
+#stopwatchStartBtn:hover{
+    background-color: rgba(17, 225, 17, 0.832);
+}
+#stopwatchStopBtn{
+    background-color: rgba(182, 44, 26, 0.803);
+}
+#stopwatchStopBtn:hover{
+    background-color: rgba(235, 45, 19, 0.825);
+}
+
+#stopwatchResetBtn{
+    background-color: rgba(26, 67, 160, 0.825);
+}
+#stopwatchResetBtn:hover{
+    background-color: rgba(26, 87, 230, 0.825);
+}
+
+#Keys button{
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    border: none;
+    background-color: rgb(95, 95, 95);
+    color: white;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+#Keys{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 25px;
+}
+#calculator{
+    font-family: Arial, sans-serif;
+    background-color: rgb(36, 36, 36);
+    max-width: 500px;
+    overflow: hidden;
+}
+#calcDisplay{
+    width: 100%;
+    padding: 20px;
+    font-size: 5rem;
+    text-align: left;
+    border: none;
+    background-color: rgb(92, 92, 92);
+}
+#Keys button:hover{
+    background-color: rgb(143, 143, 143);
+}
+#Keys button:active{
+    background-color: rgb(170, 170, 170);
+}
+.operator-btn{
+    background-color: orange;
+}
+.operator-btn:hover{
+    background-color: rgb(255, 175, 28);
+}
+.operator-btn:active{
+    background-color: rgb(255, 181, 45);
+}
