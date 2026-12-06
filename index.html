@@ -72,5 +72,27 @@
     <p id="FruitReact"><br></p>
     <button id="fruitRemoveBtn" onclick="removeFruit()">Remove Top Fruit!</button>
 
+
+    <div id="diceContainer">
+        <h1>Dice Roller:</h1>
+        <label for="dicesCount"># Of dice: </label>
+        <input type="number" value="1" min="1" max="6" id="dicesCount">
+        <button onclick="rollDice()" id="diceBtn">Roll Dice</button>
+        <div id="diceResult"></div>
+        <div id="diceImages"></div>
+    </div>
+    <hr>
+    <h1 id="myCallbackId">Sum acquired from callback: </h1>
+    <hr>
+    <h1>Some dates:</h1>
+    <ul id="dateShower">
+    </ul>
+    <p>Start of time according to JS is considered "Epic" date</p>
+    <hr>
+    <h1 id="longCountDown">Countdown: </h1>
+    <hr>
+    <button onclick="startTimer()">START</button>
+    <p id="timeoutTally">Timeouts: 0#</p>
+    <button onclick="clearTimerOUT()">STOP</button>
 </body>
 </html>
