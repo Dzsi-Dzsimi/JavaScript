@@ -1173,6 +1173,10 @@ let startTime = 0;
 let elapsedTime = 0;
 let isRunning = true;
 
+document.getElementById("stopwatchStartBtn").addEventListener("click", stopwatchStart());
+document.getElementById("stopwatchStopBtn").addEventListener("click", stopwatchStop());
+document.getElementById("stopwatchResetBtn").addEventListener("click", stopwatchReset());
+
 function stopwatchStart(){
         startTime = Date.now() - elapsedTime;
         timer = setInterval(stopwatchUpdate, 10);
@@ -1198,7 +1202,6 @@ function stopwatchUpdate(){
     let minutes = (Math.floor(elapsedTime / (1000 * 60) % 60)).toString().padStart(2, "0");
     let seconds = (Math.floor(elapsedTime / 1000 % 60)).toString().padStart(2, "0");
     let milliseconds = (Math.floor(elapsedTime % 1000 / 10)).toString().padStart(2, "0");
-
     stopwatchDisplay.textContent = `${hours}:${minutes}:${seconds}:${milliseconds}`;
 }
 
