@@ -1212,20 +1212,20 @@ function stopwatchUpdate(){
 // NEED export before each thing you wanna use in other file
 // eg in the mathUtil file there is export const PI = 3.14159
 
-import {PI2, getCircumference, getArea, getVolume} from './mathUtil.js'; // {} - destructure can be seen here, interesting :)
+//import {PI2, getCircumference, getArea, getVolume} from './mathUtil.js'; // {} - destructure can be seen here, interesting :)
 
-function returnImportReturns(value){
-    console.log(PI);
-    const circumference = getCircumference(value);
-    const area = getArea(value);
-    const volume = getVolume(value);
-    console.log(`${value}cm`);
-    console.log(`${circumference.toFixed(2)}cm`);
-    console.log(`${area.toFixed(2)}cm^2`);
-    console.log(`${volume.toFixed(2)}cm^3`);
-}
+// function returnImportReturns(value){
+//     console.log(PI);
+//     const circumference = getCircumference(value);
+//     const area = getArea(value);
+//     const volume = getVolume(value);
+//     console.log(`${value}cm`);
+//     console.log(`${circumference.toFixed(2)}cm`);
+//     console.log(`${area.toFixed(2)}cm^2`);
+//     console.log(`${volume.toFixed(2)}cm^3`);
+// }
 
-returnImportReturns(12);
+// returnImportReturns(12);
 
 // synchronous = executes line by line consecutively in a sequential manner
 //               code that waits for an operation to complete
