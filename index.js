@@ -1173,9 +1173,6 @@ let startTime = 0;
 let elapsedTime = 0;
 let isRunning = true;
 
-document.getElementById("stopwatchStartBtn").addEventListener("click", stopwatchStart());
-document.getElementById("stopwatchStopBtn").addEventListener("click", stopwatchStop());
-document.getElementById("stopwatchResetBtn").addEventListener("click", stopwatchReset());
 
 function stopwatchStart(){
         startTime = Date.now() - elapsedTime;
@@ -1204,6 +1201,11 @@ function stopwatchUpdate(){
     let milliseconds = (Math.floor(elapsedTime % 1000 / 10)).toString().padStart(2, "0");
     stopwatchDisplay.textContent = `${hours}:${minutes}:${seconds}:${milliseconds}`;
 }
+
+document.getElementById("stopwatchStartBtn").addEventListener("click", stopwatchStart());
+document.getElementById("stopwatchStopBtn").addEventListener("click", stopwatchStop());
+document.getElementById("stopwatchResetBtn").addEventListener("click", stopwatchReset());
+
 
 // ES6 Module = An external file that contains reusable code
 //              that can be imported into other JavaScript file.
